@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-final>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapGen: 3D maps of real places</title>
+<meta name="description" content="MapGen builds detailed 3D maps of real places inside Blender from free map data. Pick a place, change any layer live, or start from a ready-made look.">
+<link rel="preload" href="assets/fonts/Manrope-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=29">
+</head>
+<body>
+<main class="page" id="top">
+
+  <header class="hero">
+    <div class="brand"><img src="assets/mark.svg?v=8" alt="" width="30" height="30">MapGen</div>
+    <h1><span>Detailed 3D maps in a few clicks.</span> <span class="l2">Fast to build, easy to customize.</span></h1>
+    <p class="lede">Choose a place on the map and MapGen builds it in 3D: buildings, roads, water, parks, trees and street names. Change any part right inside Blender, or start from a ready-made look if you like.</p>
+    <figure class="hero-shot" style="margin-bottom:0">
+      <div class="frame r-2x1">
+        <img src="assets/hero/stockholm-axon-green-1760.webp?v=20"
+             srcset="assets/hero/stockholm-axon-green-900.webp?v=20 900w, assets/hero/stockholm-axon-green-1760.webp?v=20 1760w"
+             sizes="(max-width: 920px) 100vw, 880px"
+             width="1760" height="880" style="height:auto" alt="Stockholm around Gamla Stan as a 3D map in the Axon Green look: islands, bridges, parks and open water in low sun" fetchpriority="high">
+      </div>
+      <figcaption class="caption">Stockholm, around Gamla Stan, in the Axon Green look. Every picture on this page is a MapGen render or a capture of the add-on.</figcaption>
+    </figure>
+    <ul class="pts c4 facts-pts">
+      <li><b>Any place</b><span>Wherever the open map data has it</span></li>
+      <li><b>Full control</b><span>Recolor or hide any part</span></li>
+      <li><b>Ready-made looks</b><span>Or save your own</span></li>
+      <li class="hi"><b>Free map data</b><span>No account or subscription</span></li>
+    </ul>
+
+    <aside class="buy" aria-labelledby="buy-h">
+      <h2 id="buy-h">Please read before you buy</h2>
+      <ul>
+        <li>Needs Windows 64-bit and Blender 5.2+ (tested on 5.2 and 5.3).</li>
+        <li>A new area needs internet, with <b>Allow Online Access</b> on in Blender's Preferences. Areas you already downloaded rebuild offline.</li>
+        <li>Detailed, stylized maps, not a photoreal city builder: the ground is flat (no terrain) and there is no satellite imagery.</li>
+        <li>Its detail comes from the map data, so it changes from place to place. Not for navigation or surveying.</li>
+        <li>Baked Copy leaves out trees, street names, the other text labels and Grease Pencil outlines. FBX and glTF exports leave out striped crosswalks and the wall and roof colors taken from the map data.</li>
+      </ul>
+    </aside>
+  </header>
+
+  <section id="place" aria-labelledby="place-h">
+    <div class="head">
+      <span class="kicker">The map picker</span>
+      <h2 id="place-h">Easily pick a region and build it in 3D.</h2>
+      <p class="lede">A real street map in the Blender viewport. Mark the area you want and it's in your scene.</p>
+    </div>
+    <ul class="pts c3">
+      <li><b>Browse the map</b><span>Pan and zoom to any city</span></li>
+      <li><b>Up to 100&nbsp;km²</b><span>A few blocks or a whole downtown</span></li>
+      <li><b>Choose the layers</b><span>A layer set, or check them one by one</span></li>
+    </ul>
+    <div class="embed e-picker" style="margin-top:22px"><iframe src="embeds/picker.html?v=23" title="MapGen map picker" loading="lazy"></iframe></div>
+  </section>
+
+  <div class="band">
+    <section id="looks" aria-labelledby="looks-h">
+      <div class="head" style="margin-bottom:0">
+        <span class="kicker">Looks</span>
+        <h2 id="looks-h">Choose a style for archviz site plans.</h2>
+        <p class="lede">Street maps, planning drawings, clay models and glowing night styles. Use one as it is, or as a starting point to tweak.</p>
+      </div>
+      <div class="embed e-looks" style="margin-top:22px"><iframe src="embeds/looks.html?v=23" title="MapGen looks" loading="lazy"></iframe></div>
+      <p class="caption">Lower Manhattan, the Seaport, rendered once per look.</p>
+      <ul class="pts c2 dark" style="margin-top:22px">
+        <li><b>Map only, or Map and scene</b><span>The second also sets the world and render settings</span></li>
+        <li><b>Camera and sun</b><span>A look can also set a camera framed on the map and add a sun</span></li>
+        <li><b>EEVEE and Cycles</b><span>Every look; Clay Dark in Workbench too</span></li>
+        <li><b>Yours to keep</b><span>Save your own looks; updates keep them, even if the built-in set changes</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <section id="who" aria-labelledby="who-h">
+    <div class="head">
+      <span class="kicker">Made for</span>
+      <h2 id="who-h">Who it's for</h2>
+    </div>
+    <ul class="who">
+      <li><figure class="who-img"><img src="assets/looks/clay_white_w.webp?v=21" width="480" height="240" style="height:auto" alt="Hong Kong Central in the Clay White look, with road outlines switched on" loading="lazy" decoding="async"><span class="look-tag">Clay White, outlines on</span></figure><div><b>Archviz</b><span>Your building on its real street: site plans and context renders.</span></div></li>
+      <li><figure class="who-img"><img src="assets/looks/axon_green_w.webp?v=21" width="480" height="240" style="height:auto" alt="Houston, east of downtown, in the Axon Green look" loading="lazy" decoding="async"><span class="look-tag">Axon Green</span></figure><div><b>Backdrops and hero shots</b><span>The city behind a product shot, a car ad or a game trailer.</span></div></li>
+      <li><figure class="who-img"><img src="assets/looks/axon_ink_painted_w.webp?v=21" width="480" height="240" style="height:auto" alt="Shibuya in Tokyo in the Axon Ink Painted look" loading="lazy" decoding="async"><span class="look-tag">Axon Ink Painted</span></figure><div><b>Motion design</b><span>One city shot, switched between several looks.</span></div></li>
+      <li><figure class="who-img"><img src="assets/looks/holo_cyan_w.webp?v=21" width="480" height="240" style="height:auto" alt="Gamla Stan in Stockholm in the Holo Cyan look" loading="lazy" decoding="async"><span class="look-tag">Holo Cyan</span></figure><div><b>HUD and interface design</b><span>Glowing maps for a car navigation prototype or a futuristic screen.</span></div></li>
+      <li><figure class="who-img"><img src="assets/looks/nav_standard_w.webp?v=21" width="480" height="240" style="height:auto" alt="The Amsterdam canals seen from straight above in the Nav Standard look" loading="lazy" decoding="async"><span class="look-tag">Nav Standard</span></figure><div><b>Urban planning</b><span>A study-area plan with only the layers you need, such as parks, water and roads.</span></div></li>
+      <li><figure class="who-img"><img src="assets/looks/clay_dark_w.webp?v=21" width="480" height="240" style="height:auto" alt="Venice by San Marco in the Clay Dark look" loading="lazy" decoding="async"><span class="look-tag">Clay Dark</span></figure><div><b>A base to build on</b><span>A real city layout to model and detail on top of.</span></div></li>
+    </ul>
+  </section>
+
+  <section id="cities" aria-labelledby="cities-h">
+    <div class="head">
+      <span class="kicker">Overture and OpenStreetMap</span>
+      <h2 id="cities-h">Free map data, full of detail.</h2>
+      <p class="lede">MapGen builds from <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a> and <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a>, both free and open. Overture adds buildings, addresses and places from other open sources.</p>
+    </div>
+    <ul class="pts c1">
+      <li><b>More layers</b><span>Land use, land cover, boundaries, rail and power lines</span></li>
+    </ul>
+    <div class="strip" style="margin-top:22px"><figure><div class="frame r-2x1"><img src="assets/cities/paris-900.webp?v=20" srcset="assets/cities/paris-900.webp?v=20 900w, assets/cities/paris-1760.webp?v=20 1760w" sizes="(max-width: 640px) 100vw, 400px" width="900" height="450" style="height:auto" alt="Paris around the Île de la Cité in 3D in the Axon Ink Painted look: the Seine, the islands and the blocks on both banks" loading="lazy" decoding="async"></div><figcaption class="caption">Paris, around the Île de la Cité. Axon Ink Painted look.</figcaption></figure><figure><div class="frame r-2x1"><img src="assets/cities/tokyo-900.webp?v=21" srcset="assets/cities/tokyo-900.webp?v=21 900w, assets/cities/tokyo-1760.webp?v=21 1760w" sizes="(max-width: 640px) 100vw, 400px" width="900" height="450" style="height:auto" alt="Shibuya in Tokyo in 3D in the Clay Dark look: dark towers, the expressways lit gold and fine white lines along every street" loading="lazy" decoding="async"></div><figcaption class="caption">Tokyo, around Shibuya. Clay Dark look.</figcaption></figure><figure><div class="frame r-2x1"><img src="assets/cities/hongkong-900.webp?v=20" srcset="assets/cities/hongkong-900.webp?v=20 900w, assets/cities/hongkong-1760.webp?v=20 1760w" sizes="(max-width: 640px) 100vw, 400px" width="900" height="450" style="height:auto" alt="Hong Kong by Victoria Harbour in 3D in the Holo Cyan look: towers along the waterfront, the tallest glowing above the rest" loading="lazy" decoding="async"></div><figcaption class="caption">Hong Kong, Victoria Harbour. Most heights here are estimated. Holo Cyan look.</figcaption></figure><figure><div class="frame r-2x1"><img src="assets/cities/rio-900.webp?v=23" srcset="assets/cities/rio-900.webp?v=23 900w, assets/cities/rio-1760.webp?v=23 1760w" sizes="(max-width: 640px) 100vw, 400px" width="900" height="450" style="height:auto" alt="Copacabana in Rio de Janeiro in 3D in the Nav Soft look, seen from the sea: the water, the wide beach, the Avenida Atl&#226;ntica along the sand and the street grid behind it" loading="lazy" decoding="async"></div><figcaption class="caption">Rio de Janeiro, Copacabana beach. Nav Soft look.</figcaption></figure></div>
+  </section>
+
+  <section id="data" aria-labelledby="data-h">
+    <div class="head">
+      <span class="kicker">Every layer</span>
+      <h2 id="data-h">More than roads and buildings.</h2>
+      <p class="lede">From the bare ground up to the trees, every layer starts from the map data.</p>
+    </div>
+    <div class="embed e-layers"><iframe src="embeds/layers.html?v=25" title="MapGen layers, built up one by one" loading="lazy"></iframe></div>
+    <p class="caption">Sydney, Circular Quay and the Royal Botanic Garden, seen from the harbor. Axon Green look.</p>
+  </section>
+
+  <section id="layers" aria-labelledby="layers-h">
+    <div class="head">
+      <span class="kicker">In the sidebar</span>
+      <h2 id="layers-h">Easy to adjust any map layer.</h2>
+      <p class="lede">Every layer has its own page in the sidebar: show, hide or recolor each kind of road, building or land, without searching the Outliner.</p>
+    </div>
+    <ul class="pts c3">
+      <li><b>Down to each kind</b><span>Offices, parks, rivers and more</span></li>
+      <li><b>One page per layer</b><span>Click a layer's name to see all its settings</span></li>
+      <li><b>Fewer layers first</b><span>Add more later with Get</span></li>
+    </ul>
+    <div class="embed e-panel" style="margin-top:22px"><iframe src="embeds/panel.html?v=23" title="The MapGen Layers tab next to the map it controls" loading="lazy"></iframe></div>
+    <p class="caption">Real screenshots of the MapGen sidebar, each next to a render of the same map: Paris around the &#206;le de la Cit&#233;, Nav Standard look.</p>
+  </section>
+
+  <section id="live" aria-labelledby="live-h">
+    <div class="head">
+      <span class="kicker">Change it live</span>
+      <h2 id="live-h">Tweak it and see it right away.</h2>
+    </div>
+    <div class="embed e-live"><iframe src="embeds/live.html?v=23" title="MapGen: change it live" loading="lazy"></iframe></div>
+  </section>
+
+  <section id="detail" aria-labelledby="detail-h">
+    <h2 id="detail-h" class="sr">Outlines, roads, buildings, names and trees</h2>
+    <div class="rows">
+
+      <article class="row wide" aria-labelledby="lines-h">
+        <div class="row-media">
+          <div class="embed e-parts e-outlines"><iframe src="embeds/outlines.html?v=23" title="Outlines off and on: drag to compare" loading="lazy"></iframe></div>
+          <p class="caption">Barcelona, the Eixample, Outlines off and on. Axon Shadow look with its own 3D Lines.</p>
+        </div>
+        <div class="row-copy">
+          <h3 id="lines-h">Outlines make the map easier to read.</h3>
+          <p>Fine lines trace buildings, roads and other layers, so a busy city still reads clearly.</p>
+          <ul class="pts c3">
+            <li><b>Two kinds of line</b><span>3D Lines or Grease Pencil</span></li>
+            <li><b>One style or per layer</b><span>Width, noise and color</span></li>
+            <li><b>Part of every look</b><span>Each look sets its own lines</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="row wide" aria-labelledby="roads-h">
+        <div class="row-media roads-pair">
+          <figure class="frame r-4x3"><img src="assets/detail/roads_render-1x.webp?v=20" srcset="assets/detail/roads_render-1x.webp?v=20 660w, assets/detail/roads_render.webp?v=20 1320w" sizes="(max-width: 600px) 100vw, 450px" width="660" height="495" style="height:auto" alt="The Eixample in Barcelona, Nav Standard look: Passeig de Gr&#224;cia in yellow with its side lanes, the side streets, sidewalks, striped crosswalks and rows of street trees, each road type at its own width and color, with outlines along the road edges" loading="lazy" decoding="async"></figure>
+          <div class="pair-panel"><img src="assets/detail/roads-widths-r20.webp?v=20" width="652" height="1020" style="height:auto" alt="Widths and Colors on the Roads page of the MapGen sidebar with the Nav Standard look applied: a width and a color for Highway, Major, Minor, Path, Sidewalk, Crosswalk and Rail, then Crosswalk Stripes" loading="lazy" decoding="async"></div>
+          <p class="caption">Barcelona's Eixample in the Nav Standard look, beside the Roads settings that draw it.</p>
+        </div>
+        <div class="row-copy">
+          <h3 id="roads-h">Set every road's width and color.</h3>
+          <p>Highways, main roads, side streets, paths, sidewalks, crosswalks and rail, each with its own setting.</p>
+          <ul class="pts c3">
+            <li><b>Striped crosswalks</b><span>Where the data marks a crossing</span></li>
+            <li><b>Bridge towers at real height</b><span><span class="pill">82.9 m</span> on the Brooklyn Bridge</span></li>
+            <li><b>Surface Colors and Casing</b><span>Unpaved and cobblestone roads, optional road edges</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="row wide" aria-labelledby="bld-h">
+        <div class="row-media">
+          <div class="embed e-parts"><iframe src="embeds/parts.html?v=23" title="Building Parts off and on: drag to compare" loading="lazy"></iframe></div>
+          <p class="caption">A building by the Brooklyn-Queens Expressway in New York, Building Parts off and on. Axon Ink Painted look.</p>
+        </div>
+        <div class="row-copy">
+          <h3 id="bld-h">Detailed building parts, not basic blocks.</h3>
+          <ul class="pts c2">
+            <li><b>Building Parts</b><span>Steps and tiers instead of one plain block</span></li>
+            <li><b>Heights</b><span>From the data, estimated where missing, with a multiplier</span></li>
+            <li><b>Roofs</b><span>Real roof shapes where mapped, your pick on simple footprints</span></li>
+            <li><b>Six building classes</b><span>Each with its own color and switch</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="row wide" aria-labelledby="names-h">
+        <div class="row-media">
+          <div class="frame r-16x10"><img src="assets/detail/names.webp?v=22" srcset="assets/detail/names.webp?v=22 1280w, assets/detail/names-2x.webp?v=22 2560w" sizes="(max-width: 920px) 100vw, 840px" width="1280" height="800" style="height:auto" alt="River North in Chicago, Axon Ink look: North LaSalle Drive, North Clark Street, West Ontario Street and West Ohio Street as 3D text along the roads, and house numbers on the buildings" loading="lazy" decoding="async"></div>
+          <p class="caption">River North, Chicago: street names along the roads and house numbers on the buildings. Axon Ink look.</p>
+        </div>
+        <div class="row-copy">
+          <h3 id="names-h">Real street names you can render.</h3>
+          <p>Street names, house numbers and water labels, as 3D text on the map.</p>
+          <ul class="pts c3">
+            <li><b>Sized to the road</b><span>Bigger names on main roads</span></li>
+            <li><b>Places too</b><span>Shops and restaurants on one switch, neighborhoods on another</span></li>
+            <li><b>Your size and color</b><span>For each kind, with Declutter for busy areas</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="row flip" aria-labelledby="nature-h">
+        <div class="row-media">
+          <div class="frame r-16x10"><img src="assets/detail/nature.webp?v=20" srcset="assets/detail/nature.webp?v=20 1280w, assets/detail/nature-2x.webp?v=20 2560w" sizes="(max-width: 720px) 100vw, 380px" width="1280" height="800" style="height:auto" alt="The southeast corner of Central Park in New York, Axon Green Conifer look: The Pond and its paths among hundreds of trees, with the towers along Central Park South and Fifth Avenue beside the park" loading="lazy" decoding="async"></div>
+          <p class="caption">New York, the southeast corner of Central Park, Axon Green Conifer look.</p>
+        </div>
+        <div class="tree-strip" role="group" aria-label="Six of the built-in tree styles on the same corner of Central Park">
+          <div class="tree-row">
+            <figure class="tree-tile"><img src="assets/detail/tree_painted.webp?v=20" srcset="assets/detail/tree_painted.webp?v=20 450w, assets/detail/tree_painted-2x.webp?v=20 900w" sizes="(max-width: 640px) 45vw, 250px" width="450" height="450" style="height:auto" alt="A corner of Central Park with the Painted tree style" loading="lazy" decoding="async"><figcaption>Painted</figcaption></figure>
+            <figure class="tree-tile"><img src="assets/detail/tree_ink_drawing.webp?v=20" srcset="assets/detail/tree_ink_drawing.webp?v=20 450w, assets/detail/tree_ink_drawing-2x.webp?v=20 900w" sizes="(max-width: 640px) 45vw, 250px" width="450" height="450" style="height:auto" alt="A corner of Central Park with the Ink Drawing tree style" loading="lazy" decoding="async"><figcaption>Ink Drawing</figcaption></figure>
+            <figure class="tree-tile"><img src="assets/detail/tree_line_sketch.webp?v=20" srcset="assets/detail/tree_line_sketch.webp?v=20 450w, assets/detail/tree_line_sketch-2x.webp?v=20 900w" sizes="(max-width: 640px) 45vw, 250px" width="450" height="450" style="height:auto" alt="A corner of Central Park with the Line Sketch tree style" loading="lazy" decoding="async"><figcaption>Line Sketch</figcaption></figure>
+            <figure class="tree-tile"><img src="assets/detail/tree_soft_foliage.webp?v=20" srcset="assets/detail/tree_soft_foliage.webp?v=20 450w, assets/detail/tree_soft_foliage-2x.webp?v=20 900w" sizes="(max-width: 640px) 45vw, 250px" width="450" height="450" style="height:auto" alt="A corner of Central Park with the Soft Foliage tree style" loading="lazy" decoding="async"><figcaption>Soft Foliage</figcaption></figure>
+            <figure class="tree-tile"><img src="assets/detail/tree_round_3d.webp?v=20" srcset="assets/detail/tree_round_3d.webp?v=20 450w, assets/detail/tree_round_3d-2x.webp?v=20 900w" sizes="(max-width: 640px) 45vw, 250px" width="450" height="450" style="height:auto" alt="A corner of Central Park with the Round 3D tree style" loading="lazy" decoding="async"><figcaption>Round 3D</figcaption></figure>
+            <figure class="tree-tile"><img src="assets/detail/tree_conifer_mix_3d.webp?v=20" srcset="assets/detail/tree_conifer_mix_3d.webp?v=20 450w, assets/detail/tree_conifer_mix_3d-2x.webp?v=20 900w" sizes="(max-width: 640px) 45vw, 250px" width="450" height="450" style="height:auto" alt="A corner of Central Park with the Conifer Mix 3D tree style" loading="lazy" decoding="async"><figcaption>Conifer Mix 3D</figcaption></figure>
+          </div>
+          <p class="caption">The same park corner in six of the built-in tree styles. The first four are flat picture cards that face the camera; Round 3D and Conifer Mix 3D are 3D trees.</p>
+        </div>
+        <div class="row-copy">
+          <h3 id="nature-h">Get trees and nature in your 3D maps.</h3>
+          <ul class="pts c1">
+            <li><b>Real trees</b><span>Mapped trees and tree rows from the data</span></li>
+            <li><b>Fuller parks</b><span>Extra trees that stay off roads, buildings and water</span></li>
+            <li><b>Built-in tree styles</b><span>Painted cards or 3D shapes</span></li>
+            <li><b>Custom trees</b><span>Use your own tree models</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="further" aria-labelledby="further-h">
+    <div class="head">
+      <span class="kicker">Take it further</span>
+      <h2 id="further-h">Bake the map and export it.</h2>
+    </div>
+    <ul class="pts c2">
+      <li><b>Baked Copy</b><span>Plain meshes to edit by hand and join</span></li>
+      <li><b>Restyle any time</b><span>The live map stays as it is, next to the copy</span></li>
+      <li><b>FBX and glTF</b><span>Trees included in the export</span></li>
+      <li><b>Animation</b><span>Move the camera and lights, or animate the Baked Copy</span></li>
+    </ul>
+    <p class="start"><b>For a game engine:</b> export the live map, or unwrap a Baked Copy for textures (the map comes without UV maps).</p>
+  </section>
+
+  <section id="know" aria-labelledby="know-h">
+    <div class="head"><span class="kicker">At a glance</span><h2 id="know-h">Technical details.</h2></div>
+    <table>
+      <tr><th scope="row">Blender</th><td>5.2+ (tested on 5.2 and 5.3)</td></tr>
+      <tr><th scope="row">System</th><td>Windows 64-bit</td></tr>
+      <tr><th scope="row">Renderers</th><td>EEVEE and Cycles (Clay Dark also Workbench)</td></tr>
+      <tr><th scope="row">Map data</th><td>Overture Maps and OpenStreetMap</td></tr>
+      <tr><th scope="row">Internet</th><td>Needed for a new area; downloaded areas rebuild offline</td></tr>
+      <tr><th scope="row">Scale</th><td>True scale: one Blender unit is one meter</td></tr>
+      <tr><th scope="row">Largest map</th><td>100&nbsp;km²</td></tr>
+      <tr><th scope="row">Paid and client work</th><td>Yes. Keep the map data credit with your renders.</td></tr>
+      <tr><th scope="row">Memory</th><td>About 1.4 GB while building a 4&nbsp;km² map with every layer; bigger maps need more</td></tr>
+      <tr><th scope="row">Updates</th><td>New versions come from your Superhive orders page</td></tr>
+      <tr><th scope="row">License</th><td>GPL-3.0-or-later, source included</td></tr>
+    </table>
+    <p class="start"><b>Where to start:</b> press N in the 3D Viewport, open the MapGen tab and click Open Map Picker. The quick start, install steps and more answers are in the Documentation and FAQ tabs.</p>
+  </section>
+
+  <section id="credits" aria-labelledby="credits-h">
+    <div class="head"><span class="kicker">Licenses</span><h2 id="credits-h">Credits, ready to paste.</h2>
+      <p class="lede">Every map lists its own data sources. Copy the credit text, or save a .zip with the credits and license links.</p></div>
+    <p class="ui-path" aria-label="Where to find the credits in MapGen"><span>Area tab</span><i aria-hidden="true">›</i><span>Sources &amp; Licenses</span><i aria-hidden="true">›</i><span>Credits</span><b>Copy</b><b>Save</b></p>
+    <table>
+      <thead><tr><th scope="col">What you share</th><th scope="col">What to keep with it</th></tr></thead>
+      <tr><th scope="row">A render, image or video</th><td>The map data credit. Copy gives the credit text for every source, for example <span class="quote">Map data: OpenStreetMap contributors (ODbL 1.0)</span>.</td></tr>
+      <tr><th scope="row">A .blend or exported 3D file</th><td>It still holds map data, which the data's license may treat as a database. Read the licenses before you sell or share it.</td></tr>
+      <tr><th scope="row">The MapGen add-on</th><td>GPL-3.0-or-later. You get the source code.</td></tr>
+    </table>
+    <p class="credit-line">The street map and place search in the picker come from OpenStreetMap; no account or sign-up is needed. Map data on this page: OpenStreetMap contributors (ODbL 1.0); Overture Maps Foundation (CDLA Permissive 2.0); and the other sources each map lists in Sources &amp; Licenses. OpenStreetMap is a trademark of the OpenStreetMap Foundation. MapGen is not endorsed by or affiliated with the OpenStreetMap Foundation or the Overture Maps Foundation. This is not legal advice.</p>
+  </section>
+
+  <aside class="note" aria-labelledby="note-h">
+    <div class="avatar"><img src="assets/mark-dark.svg?v=8" alt="" width="28" height="28"></div>
+    <div>
+      <h2 id="note-h">A note from me</h2>
+      <p>MapGen is a one-person project. I'm not a professional developer, but I really wanted to build this add-on to give Blender users a way to generate very detailed, good-looking 3D maps in a few clicks, with every layer easy to adjust.</p>
+      <p>It's a big add-on, and while I tested it thoroughly, things can break. So if something looks wrong, doesn't work for you, or there's a feature you'd like, please send me a message on Superhive. I read every message and do my best to reply and act quickly. I hope you enjoy it!</p>
+      <p>Happy blending!</p>
+      <p class="sig">Andrew Luzhetskyi</p>
+    </div>
+  </aside>
+
+</main>
+</body>
+</html>
