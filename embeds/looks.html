@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-final>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapGen looks</title>
+<link rel="stylesheet" href="embed.css?v=20">
+<style>@media (max-width: 520px) { :root { --stage-h: 400px; } }
+/* round 19: in-page widths keep the list beside a square picture (the renders are square, so nothing is cut); the page
+   sizes the iframe as width - 230 px tall. */
+@media (min-width: 521px) and (max-width: 900px) {
+  .mod { grid-template-columns: minmax(0, 1fr) 230px !important; grid-template-rows: minmax(0, 1fr) !important; }
+  .mod > .side { display: flex !important; padding: 16px 12px 12px 14px; gap: 8px; }
+  .mod .stage { grid-column: auto !important; grid-row: auto !important; border-radius: 0 !important; }
+  .side h1 { font-size: 18px; align-self: auto; }
+  /* round 21 (r20 CD 8): every look fits, or a fade and a cue say there are more. Families show in the name tag. */
+  #look-list .fam { display: none; }
+  #look-list .choice { min-height: 28px; padding: 2px 8px; gap: 8px; font-size: 13.5px; }
+  #look-list .look-thumb { width: 22px; height: 22px; }
+}
+.side { position: relative; }
+#look-list.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), transparent); }
+.look-more { position: absolute; left: 14px; right: 12px; bottom: 8px; margin: 0; text-align: center; font-size: 12px; font-weight: 650; color: #F5E01E; pointer-events: none; }
+.look-more[hidden] { display: none; }</style>
+</head>
+<body class="dark">
+<main class="mod">
+  <div class="stage xfade" id="look-stage" role="tabpanel" aria-label="Look preview">
+    <img alt="" class="on" data-a><img alt="" data-b>
+    <div class="now" aria-live="polite"><small id="look-fam"></small><span id="look-name"></span></div>
+  </div>
+  <div class="side">
+    <h1>Pick a look</h1>
+    <p class="hint">Same map, same camera.</p>
+    <div class="choices row-sm two-rows" id="look-list" role="tablist" aria-label="Built-in looks" aria-orientation="vertical"></div>
+    <p class="look-more" id="look-more" hidden aria-hidden="true">Scroll for more looks &#8595;</p>
+  </div>
+</main>
+<script src="embed.js?v=28" defer></script>
+</body>
+</html>

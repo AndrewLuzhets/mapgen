@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-final>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapGen: change it live</title>
+<link rel="stylesheet" href="embed.css?v=20">
+<style>
+/* round 18: three setting loops and three Off / On compares, each with the real sidebar control under the text */
+[hidden] { display: none !important; }
+#compare { position: absolute; inset: 0; }
+.side { gap: 10px; }
+.side .choices .choice { min-height: 40px; padding: 4px 10px; }
+.ctrl { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px var(--mg-line); }
+@media (max-width: 520px) { :root { --stage-h: 300px; } .ctrl { max-width: 300px; } }
+/* round 19: in-page widths (521 to 900 px): the six settings in two rows of three, the picture at the loops' own shape
+   (880 x 708, so a loop and its setting label are never cut), then the path and text, with the real control beside them on
+   the three compares. Fixed parts: title 23 + tabs 88 + path 17 + text 60 + 4 x 10 gaps = 228 px; the page sizes the iframe
+   as width x 0.8045 + 228 px. */
+@media (min-width: 521px) and (max-width: 900px) {
+  .mod:not(.solo) { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+  #live-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #live-list .choice { min-height: 42px; }
+  #live-path { grid-column: 1; grid-row: 4; line-height: 17px; }
+  #live-copy { grid-column: 1; grid-row: 5; height: 60px; overflow: hidden; }
+  #live-ctrl { grid-column: 2; grid-row: 4 / span 2; width: 250px; align-self: start; }
+  #live-ctrl[hidden] { display: none; }
+  #live-loop { object-position: 50% 100%; }
+}
+</style>
+</head>
+<body>
+<main class="mod">
+  <div class="stage" id="live-stage">
+    <img id="live-loop" alt="" width="880" height="708" hidden>
+    <div class="compare" id="compare" hidden>
+      <img class="before" alt="" width="1680" height="1240"><img class="after" alt="" width="1680" height="1240">
+      <span class="side-tag l">Off</span><span class="side-tag r">On</span>
+      <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Compare Off and On">
+      <div class="divider"><div class="knob"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5 2 10l5 5M13 5l5 5-5 5"/></svg></div></div>
+    </div>
+  </div>
+  <div class="side">
+    <h1>Change it on the built map</h1>
+    <div class="choices grid-sm" style="--cols:3" id="live-list" role="tablist" aria-label="Settings"></div>
+    <img class="ctrl" id="live-ctrl" alt="" width="656" height="70">
+    <span class="path" id="live-path"></span>
+    <p class="copy" id="live-copy" aria-live="polite"></p>
+  </div>
+</main>
+<script src="embed.js?v=28" defer></script>
+</body>
+</html>

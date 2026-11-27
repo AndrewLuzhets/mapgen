@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-final>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapGen layers</title>
+<link rel="stylesheet" href="embed.css?v=20">
+<style>@media (max-width: 520px) { :root { --stage-h: 280px; } }
+/* round 19: in-page widths (521 to 900 px): Play beside the title, the layers in two rows, the whole render
+   (flat sage ground, so contain shows all of it with no visible edge), three lines of text. Fixed parts: 36 + 72 + 60 + 3 x 10
+   gaps = 198 px; the page sizes the iframe as width x 0.8 + 198 px. */
+@media (min-width: 521px) and (max-width: 900px) {
+  .play { grid-column: 2; grid-row: 1; align-self: center; }
+  #layer-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* r25: six layers, two rows of three */
+  #layer-list .choice { min-height: 34px; }
+  #stack-stage { background: #EDEFF0; }
+  #stack-stage img { object-fit: contain; }
+  #stack-copy { height: 60px; overflow: hidden; }
+}</style>
+</head>
+<body>
+<main class="mod">
+  <div class="stage xfade" id="stack-stage" role="tabpanel" aria-label="Map built up layer by layer"></div>
+  <div class="side">
+    <h1>Press Play, or pick a layer</h1>
+    <button type="button" class="play" id="play" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span>Play</span></button>
+    <div class="choices grid-sm" style="--cols:3" id="layer-list" role="tablist" aria-label="Layers, from the ground up"></div>
+    <p class="copy" id="stack-copy" aria-live="polite"></p>
+  </div>
+</main>
+<script src="embed.js?v=28" defer></script>
+</body>
+</html>

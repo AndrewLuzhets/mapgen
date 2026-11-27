@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-final>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapGen Layers tab</title>
+<link rel="stylesheet" href="embed.css?v=20">
+<style>/* round 13: the panel captures are 656 px wide (2.7 px per UI unit); 300 CSS px keeps them at or below 1:1 on a 2x screen,
+   and 7 px margins let the whole Buildings page (Building Parts included) fit the 620 px frame without scrolling */
+:root { --panel-w: 300px; }
+@media (min-width: 521px) { .sidebar { top: 7px; right: 8px; max-height: calc(100% - 14px); } }
+/* round 19: at the real Superhive widths (embed 582 to 782 px) the map sits beside the sidebar, never under it (r18 review:
+   the sidebar covered 45 to 79% of some changes). The map keeps its own shape (1200 x 1290 since round 21, so it fills the
+   height beside the sidebar), the title of the change sits under it, and the hint at the bottom. The iframe stays 620 px tall. */
+@media (min-width: 521px) and (max-width: 900px) {
+  :root { --map-w: calc(100vw - var(--panel-w) - 26px); --map-h: min(calc(var(--map-w) * 1290 / 1200), 452px); } /* r21: capped so the title and hint fit the 620 px frame */
+  .ui-mod { display: grid; grid-template-columns: var(--map-w); align-content: start; row-gap: 10px; padding: 7px 8px; }
+  .ui-mod .stage { position: relative; inset: auto; width: var(--map-w); height: var(--map-h); border-radius: 8px; }
+  .ui-mod .stage img { object-position: 50% 50%; }
+  .ui-now { position: static; order: 1; max-width: none; box-shadow: 0 0 0 1px var(--mg-line); }
+  .ui-hint { position: static; order: 2; max-width: none; }
+}
+@media (min-width: 521px) and (max-width: 700px) { :root { --panel-w: 270px; } }
+/* round 21 (r20 CD: 22 yellow outlines on the list): eyes, tabs and changes keep the thin outline owner note P9 asks for;
+   the layer-name openers outline only on hover, and the hint says a name opens its page */
+.hot.open:not(:hover) { box-shadow: none; }
+/* the foot of the panel fades while there is more to scroll */
+.ui-mod::after { content: ""; position: absolute; z-index: 5; right: 8px; width: var(--panel-w); bottom: 7px; height: 46px; pointer-events: none;
+  border-radius: 0 0 10px 10px; background: linear-gradient(rgba(61,61,61,0), #3D3D3D 85%); opacity: 0; transition: opacity .2s; }
+.ui-mod.more::after { opacity: 1; }
+@media (max-width: 520px) { .ui-mod::after { display: none; } }</style>
+</head>
+<body>
+<main class="ui-mod" id="ui-mod">
+  <div class="stage xfade" id="ui-stage" aria-live="polite">
+    <img data-a class="on" alt="" width="1200" height="1290"><img data-b alt="" width="1200" height="1290">
+  </div>
+  <p class="ui-hint" id="ui-hint"></p>
+  <p class="ui-now" id="ui-now"></p>
+  <div class="sidebar" id="ui-sidebar" aria-label="The MapGen sidebar, Layers tab (real Blender screenshots)"></div>
+</main>
+<script src="embed.js?v=28" defer></script>
+</body>
+</html>

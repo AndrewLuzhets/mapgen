@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-final>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapGen map picker</title>
+<link rel="stylesheet" href="embed.css?v=20">
+<style>
+/* round 19: the page sizes the iframe as width x 800 / 1345 + 98 px (steps 46, text 52), so the picture shows whole at
+   the real Superhive widths; it is anchored right, so a crop of a few pixels takes the map, never the sidebar.
+   round 18: steps across the top, the picture full width below them, the step text under it. Files are 1345 x 800
+   (2690 x 1600 on 2x screens), close to the stage's own shape, so the cover crop trims only a few pixels. The box is
+   centered in every capture. Rings mark what changed. */
+.pick { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--mg-graphite); }
+.pick-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0 1px 8px; }
+.pick-steps .choice { min-height: 38px; grid-template-columns: auto auto; justify-content: start; padding: 6px 12px; border: 1px solid var(--mg-line); }
+.pick-steps .choice[aria-selected="true"] { border-color: var(--mg-red); }
+.pick-steps .choice { white-space: nowrap; }   /* r19: one line at every in-page width, so the picture keeps its shape */
+@media (min-width: 521px) and (max-width: 700px) { .pick-steps .choice { padding: 6px 8px; gap: 7px; font-size: 13px; } }
+.pick .stage { border-radius: 10px; }
+#pick-stage img { object-fit: cover; object-position: 100% 50%; }  /* r19: any crop takes the map's left edge, never the sidebar */
+.pick-ring { position: absolute; z-index: 3; border: 2px solid var(--mg-red); border-radius: 5px; box-shadow: 0 0 0 1px #1C1C1B; pointer-events: none;
+  animation: pick-in .5s var(--ease) both; }
+@keyframes pick-in { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pick-ring { animation: none; } }
+.pick-copy { margin: 0; padding: 10px 2px 0; height: 52px; overflow: hidden; color: var(--mg-fog); font-size: 14px; line-height: 1.45; }
+.pick-copy b { color: var(--mg-paper); font-weight: 650; }
+@media (max-width: 520px) {
+  .pick-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #pick-stage img { object-position: 88% 50%; }
+  .pick-ring { display: none; }
+  .pick-copy { height: auto; min-height: 52px; }
+}
+</style>
+</head>
+<body>
+<main class="pick">
+  <div class="choices pick-steps" id="pick-list" role="tablist" aria-label="Map picker steps"></div>
+  <div class="stage xfade" id="pick-stage" role="tabpanel" aria-label="The map picker">
+    <img data-a class="on" src="../assets/picker/step1.webp?v=18" width="1345" height="800" alt="">
+    <img data-b width="1345" height="800" alt="">
+  </div>
+  <p class="pick-copy" id="pick-copy" aria-live="polite"></p>
+</main>
+<script src="embed.js?v=28" defer></script>
+</body>
+</html>

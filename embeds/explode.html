@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-proto>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapGen exploded view</title>
+<link rel="stylesheet" href="embed.css?v=20">
+<style>@media (max-width: 520px) { :root { --stage-h: 300px; } }</style>
+</head>
+<body>
+<main class="mod">
+  <div class="stage xfade" id="explode-stage" role="img" aria-label="Exploded view of the map layers"></div>
+  <div class="side">
+    <h1>Pull the city apart</h1>
+    <p class="hint">Layer Spacing lifts each layer above the one below, like a planning diagram.</p>
+    <div class="scrub"><span>Stacked</span><input class="range" id="explode-range" type="range" min="0" max="11" value="0" step="1" aria-label="Space between layers"><span>Apart</span></div>
+    <span class="path">Layers &gt; Advanced &gt; Spacing</span>
+  </div>
+</main>
+<script src="embed.js?v=28" defer></script>
+</body>
+</html>
