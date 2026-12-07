@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "latest": {
+    "version": "1.1.1",
+    "notes_url": "https://superhivemarket.com/products/mapgen",
+    "whats_new": "Outlines no longer turn back on for layers you switched off when you change between 3D Lines and Grease Pencil. New Help menu (the ? in the panel header): report a problem, request a feature, leave a review or open the guide."
+  },
+  "products": {
+    "merger": {
+      "name": "Merger",
+      "url": "https://superhivemarket.com/products/merger---your-tool-for-simplifying-complex-blender-scenes",
+      "blurb": "Messy CAD import in Blender? Merger merges thousands of parts by group, collection or material, links identical copies to one mesh, and colors every part type. Clean scenes in a few clicks."
+    },
+    "openset_connect": {
+      "name": "OpenSet Connect",
+      "url": "https://superhivemarket.com/products/openset-connect",
+      "blurb": "100,000+ free 3D models right in your Blender sidebar: furniture, vehicles, electronics, tools, kitchen gear and more. Browse by thumbnail, click once, and the model drops into your scene."
+    },
+    "abo_connect": {
+      "name": "ABO Connect",
+      "url": "https://superhivemarket.com/products/abo-connect-access-8000-free-high-quality-3d-models",
+      "blurb": "ABO Connect puts a huge library of free furniture, electronics, and decor at your fingertips inside Blender. Stop searching, start creating."
+    }
+  },
+  "sales": []
+}
